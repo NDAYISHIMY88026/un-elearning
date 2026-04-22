@@ -1,0 +1,21 @@
+# render.yaml — Render deployment configuration
+# This file tells Render exactly how to build and run your app
+
+services:
+  - type: web
+    name: elearning-web-1
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: uni-elearning-db
+          property: connectionString
+    healthCheckPath: /health
+
+databases:
+  - name: uni-elearning-db
+    databaseName: elearning
+    user: uni_admin
+    plan: free
